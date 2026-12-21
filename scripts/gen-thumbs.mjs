@@ -7,7 +7,7 @@ import { join } from 'path';
 const portraitsDir = new URL('../public/images/portraits/', import.meta.url).pathname;
 
 const files = readdirSync(portraitsDir);
-const fullImages = files.filter(f => /^\d{2}-\d{2}[a-z]?\.(jpg|png)$/.test(f));
+const fullImages = files.filter(f => /^(?:\d{4}-)?\d{2}-\d{2}[a-z]?\.(jpg|png)$/.test(f));
 
 let generated = 0;
 for (const img of fullImages) {
